@@ -36,11 +36,15 @@ const WeighingCalculator: React.FC<WeighingCalculatorProps> = ({ actualWeight, s
     lowerBound,
     upperBound,
     status,
-    displayPrecision
+    totalWeightPrecision,
+    acceptableRangePrecision,
   } = useMemo(() => {
     const tWeight = parseFloat(theoreticalWeight) || 0;
     const numTimes = parseFloat(times) || 0;
     const aWeight = parseFloat(actualWeight) || 0;
+    
+    const newTotalWeightPrecision = unit2 === Unit.MG ? 5 : 10;
+    const newAcceptableRangePrecision = unit2 === Unit.MG ? 8 : 10;
 
     if (tWeight === 0 || numTimes === 0) {
       return {
@@ -48,7 +52,8 @@ const WeighingCalculator: React.FC<WeighingCalculatorProps> = ({ actualWeight, s
         lowerBound: 0,
         upperBound: 0,
         status: { text: '-', color: 'text-gray-500', bgColor: 'bg-gray-100' },
-        displayPrecision: 4
+        totalWeightPrecision: newTotalWeightPrecision,
+        acceptableRangePrecision: newAcceptableRangePrecision,
       };
     }
 
@@ -75,15 +80,13 @@ const WeighingCalculator: React.FC<WeighingCalculatorProps> = ({ actualWeight, s
       currentStatus = { text: 'Fail', color: 'text-red-800', bgColor: 'bg-red-100' };
     }
 
-    // Adjust precision for display based on magnitude
-    const precision = finalTotalWeight < 1 ? 8 : 4;
-
     return {
       totalTheoreticalWeight: finalTotalWeight,
       lowerBound: newLowerBound,
       upperBound: newUpperBound,
       status: currentStatus,
-      displayPrecision: precision
+      totalWeightPrecision: newTotalWeightPrecision,
+      acceptableRangePrecision: newAcceptableRangePrecision,
     };
   }, [theoreticalWeight, unit1, times, unit2, actualWeight]);
 
@@ -142,7 +145,7 @@ const WeighingCalculator: React.FC<WeighingCalculatorProps> = ({ actualWeight, s
 
         <FormRow label="Total Theoretical Weight to be taken" isLocked>
           <div className="flex items-center w-full">
-            <span className="flex-grow w-full text-center p-2">{totalTheoreticalWeight.toFixed(displayPrecision)}</span>
+            <span className="flex-grow w-full text-center p-2">{totalTheoreticalWeight.toFixed(totalWeightPrecision)}</span>
             <div className="flex-shrink-0 pr-2">
               <button
                 onClick={() => setUnit2(Unit.MG)}
@@ -168,7 +171,7 @@ const WeighingCalculator: React.FC<WeighingCalculatorProps> = ({ actualWeight, s
 
         <FormRow label="Acceptable Range" isLocked labelClassName="bg-gradient-to-r from-blue-500 to-teal-400">
           <span className="p-2 w-full text-center">
-            {lowerBound.toFixed(displayPrecision)} - {upperBound.toFixed(displayPrecision)}
+            {lowerBound.toFixed(acceptableRangePrecision)} - {upperBound.toFixed(acceptableRangePrecision)}
           </span>
         </FormRow>
         
