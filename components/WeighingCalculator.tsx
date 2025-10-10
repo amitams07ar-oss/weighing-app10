@@ -68,13 +68,22 @@ const WeighingCalculator: React.FC<WeighingCalculatorProps> = ({ actualWeight, s
       finalTotalWeight = totalWeightInUnit1 * 1000;
     }
 
-    const newLowerBound = finalTotalWeight * 0.98;
-    const newUpperBound = finalTotalWeight * 1.02;
+    // Determine tolerance based on total weight in mg for a more standard calculation
+    const totalWeightInMg = unit2 === Unit.G ? finalTotalWeight * 1000 : finalTotalWeight;
+    const tolerance = totalWeightInMg < 100 ? 0.10 : 0.05; // ±10% for < 100mg, ±5% for >= 100mg
+
+    const newLowerBound = finalTotalWeight * (1 - tolerance);
+    const newUpperBound = finalTotalWeight * (1 + tolerance);
+
+    // Round the bounds to the same precision as displayed in the UI for the status check.
+    // This avoids discrepancies between the displayed range and the pass/fail status.
+    const roundedLowerBoundForCheck = parseFloat(newLowerBound.toFixed(newAcceptableRangePrecision));
+    const roundedUpperBoundForCheck = parseFloat(newUpperBound.toFixed(newAcceptableRangePrecision));
 
     let currentStatus;
     if (actualWeight.trim() === '') {
       currentStatus = { text: 'Awaiting Input', color: 'text-yellow-800', bgColor: 'bg-yellow-100' };
-    } else if (aWeight >= newLowerBound && aWeight <= newUpperBound) {
+    } else if (aWeight >= roundedLowerBoundForCheck && aWeight <= roundedUpperBoundForCheck) {
       currentStatus = { text: 'Pass', color: 'text-green-800', bgColor: 'bg-green-100' };
     } else {
       currentStatus = { text: 'Fail', color: 'text-red-800', bgColor: 'bg-red-100' };
