@@ -15,7 +15,7 @@ interface BeforeInstallPromptEvent extends Event {
 
 const App: React.FC = () => {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [actualWeight, setActualWeight] = useState('4.01');
+  const [actualWeight, setActualWeight] = useState('');
 
 
   useEffect(() => {
@@ -65,10 +65,6 @@ const App: React.FC = () => {
     <div className="bg-gradient-to-b from-gray-900 via-purple-900 to-slate-900 min-h-screen flex flex-col items-center justify-center p-4 md:p-6 font-sans relative overflow-hidden">
       <FallingStars />
       <main className="w-full max-w-3xl mx-auto z-10">
-        <h1 className={`text-4xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-500 to-purple-600 ${installPrompt ? 'mb-4' : 'mb-8'}`}>
-          Weighing Calculation Tool
-        </h1>
-        
         {installPrompt && (
           <div className="flex justify-center mb-4">
             <button
