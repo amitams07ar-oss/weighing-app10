@@ -26,9 +26,9 @@ interface WeighingCalculatorProps {
 }
 
 const WeighingCalculator: React.FC<WeighingCalculatorProps> = ({ actualWeight, setActualWeight }) => {
-  const [theoreticalWeight, setTheoreticalWeight] = useState('2.063');
+  const [theoreticalWeight, setTheoreticalWeight] = useState('');
   const [unit1, setUnit1] = useState<Unit>(Unit.MG);
-  const [times, setTimes] = useState('2');
+  const [times, setTimes] = useState('');
   const [unit2, setUnit2] = useState<Unit>(Unit.MG);
 
   const {
@@ -68,9 +68,8 @@ const WeighingCalculator: React.FC<WeighingCalculatorProps> = ({ actualWeight, s
       finalTotalWeight = totalWeightInUnit1 * 1000;
     }
 
-    // Determine tolerance based on total weight in mg for a more standard calculation
-    const totalWeightInMg = unit2 === Unit.G ? finalTotalWeight * 1000 : finalTotalWeight;
-    const tolerance = totalWeightInMg < 100 ? 0.10 : 0.05; // ±10% for < 100mg, ±5% for >= 100mg
+    // Set a fixed tolerance of 2% as requested.
+    const tolerance = 0.02;
 
     const newLowerBound = finalTotalWeight * (1 - tolerance);
     const newUpperBound = finalTotalWeight * (1 + tolerance);

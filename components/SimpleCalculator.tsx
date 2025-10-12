@@ -7,7 +7,7 @@ interface SimpleCalculatorProps {
 const SimpleCalculator: React.FC<SimpleCalculatorProps> = ({ actualWeight }) => {
   const [num1, setNum1] = useState('');
   const [num2, setNum2] = useState('');
-  const [operation, setOperation] = useState<'+' | '-'>('+');
+  const [operation, setOperation] = useState<'+' | '-'>('-');
 
   useEffect(() => {
     setNum1(actualWeight);
@@ -51,22 +51,22 @@ const SimpleCalculator: React.FC<SimpleCalculatorProps> = ({ actualWeight }) => 
         />
         <div className="col-span-1 flex justify-center items-center">
             <button
-              onClick={() => setOperation('+')}
-              className={`w-12 h-12 text-2xl rounded-l-md transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-1 ${
-                operation === '+' ? 'bg-lime-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-              }`}
-              aria-pressed={operation === '+'}
-            >
-              +
-            </button>
-            <button
               onClick={() => setOperation('-')}
-              className={`w-12 h-12 text-2xl rounded-r-md transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-1 ${
+              className={`w-12 h-12 text-2xl rounded-l-md transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-1 ${
                 operation === '-' ? 'bg-lime-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
               aria-pressed={operation === '-'}
             >
               -
+            </button>
+            <button
+              onClick={() => setOperation('+')}
+              className={`w-12 h-12 text-2xl rounded-r-md transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-1 ${
+                operation === '+' ? 'bg-lime-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              }`}
+              aria-pressed={operation === '+'}
+            >
+              +
             </button>
         </div>
         <input
